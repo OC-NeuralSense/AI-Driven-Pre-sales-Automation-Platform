@@ -1,0 +1,691 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered ELV Quotation Engine — Technical Workflow &amp; Portfolio Evidence</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    .page-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .site-header {
+      background: #111827;
+      color: #ffffff;
+      padding: 48px 56px 40px;
+    }
+    .site-header .tag-line {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 14px;
+    }
+    .site-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #f9fafb;
+      margin-bottom: 12px;
+    }
+    .site-header .meta {
+      font-size: 13px;
+      color: #9ca3af;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .site-header .meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .site-header .meta .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #059669;
+      display: inline-block;
+    }
+    .content {
+      padding: 0 56px 64px;
+    }
+    .section {
+      padding-top: 48px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .section-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #059669;
+      background: #d1fae5;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      border-left: 4px solid #059669;
+      padding-left: 14px;
+    }
+    .summary-block {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 24px 28px;
+    }
+    .summary-block p {
+      color: #374151;
+      margin-bottom: 10px;
+    }
+    .summary-block p:last-child {
+      margin-bottom: 0;
+    }
+    .workflow-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .workflow-step {
+      flex: 1 1 calc(25% - 12px);
+      min-width: 160px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px 14px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: #059669;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.4;
+    }
+    .step-subtitle {
+      font-size: 11.5px;
+      color: #6b7280;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .workflow-arrow {
+      display: flex;
+      align-items: center;
+      color: #9ca3af;
+      font-size: 18px;
+      font-weight: 300;
+      align-self: center;
+      padding: 0 2px;
+    }
+    .screenshot-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .screenshot-table thead tr {
+      background: #111827;
+      color: #f9fafb;
+    }
+    .screenshot-table thead th {
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .screenshot-table tbody tr {
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .screenshot-table tbody tr:nth-child(odd) {
+      background: #f9fafb;
+    }
+    .screenshot-table tbody tr:nth-child(even) {
+      background: #ffffff;
+    }
+    .screenshot-table td {
+      padding: 10px 14px;
+      vertical-align: top;
+      color: #374151;
+    }
+    .screenshot-table td:first-child {
+      font-size: 12px;
+      font-weight: 700;
+      color: #059669;
+      white-space: nowrap;
+    }
+    .screenshot-table td:nth-child(2) {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .tech-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .tech-card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #059669;
+      margin-bottom: 10px;
+    }
+    .tech-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .tech-card ul li {
+      font-size: 13px;
+      color: #374151;
+      padding: 3px 0;
+      padding-left: 14px;
+      position: relative;
+    }
+    .tech-card ul li::before {
+      content: '\25B8';
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-size: 10px;
+      top: 5px;
+    }
+    .excel-sheets {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .excel-sheet-card {
+      flex: 1 1 calc(33% - 16px);
+      min-width: 200px;
+      background: #f0fdf4;
+      border: 1px solid #6ee7b7;
+      border-top: 3px solid #059669;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .excel-sheet-card .sheet-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #059669;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .excel-sheet-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+    .excel-sheet-card p {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.5;
+    }
+    .vat-note {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #92400e;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .context-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .context-list li {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #059669;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #374151;
+    }
+    .context-list li strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #059669;
+      margin-bottom: 3px;
+    }
+    .bid-statement {
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 10px;
+      padding: 32px 36px;
+      position: relative;
+    }
+    .bid-statement::before {
+      content: '\201C';
+      position: absolute;
+      top: 12px;
+      left: 24px;
+      font-size: 72px;
+      color: #059669;
+      font-family: Georgia, serif;
+      line-height: 1;
+      opacity: 0.7;
+    }
+    .bid-statement p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #d1fae5;
+      font-style: italic;
+      padding-left: 24px;
+      padding-top: 8px;
+    }
+    .bid-statement .attribution {
+      margin-top: 16px;
+      padding-left: 24px;
+      font-size: 12px;
+      font-style: normal;
+      color: #6b7280;
+    }
+    .site-footer {
+      background: #f3f4f6;
+      border-top: 1px solid #e5e7eb;
+      padding: 24px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .site-footer .footer-left {
+      font-size: 12.5px;
+      color: #6b7280;
+    }
+    .site-footer .footer-right {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    .badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+    @media print {
+      body { background: #ffffff; font-size: 13px; }
+      .page-wrapper { box-shadow: none; max-width: 100%; }
+      .site-header { padding: 32px 40px 28px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .content { padding: 0 40px 48px; }
+      .site-footer { padding: 16px 40px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section { page-break-before: always; padding-top: 32px; }
+      .section:first-child { page-break-before: avoid; }
+      .workflow-step, .tech-card, .excel-sheet-card, .context-list li { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bid-statement { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .screenshot-table thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a { text-decoration: none; color: inherit; }
+      @page { margin: 18mm 16mm; size: A4 portrait; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="tag-line">Portfolio Evidence &mdash; Freelance Bid Submission</span>
+    <h1>AI-Powered ELV Quotation Engine<br>Technical Workflow &amp; Portfolio Evidence</h1>
+    <div class="meta">
+      <span><span class="dot"></span>React 19 &middot; Vite &middot; Tailwind CSS</span>
+      <span><span class="dot"></span>Claude Sonnet API &middot; OpenRouter</span>
+      <span><span class="dot"></span>SAR &middot; VAT 15% &middot; Arabic/English</span>
+      <span><span class="dot"></span>Fully Client-Side Prototype</span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">Section 01</span>
+        <h2>Executive Summary</h2>
+      </div>
+      <div class="summary-block">
+        <p>This platform is an <strong>AI-driven pre-sales automation tool</strong> built specifically for ELV (Extra-Low Voltage) contractors in Saudi Arabia. It automates the complete pre-quotation workflow &mdash; from receiving raw Bill of Quantities (BOQ) Excel files to delivering a formatted, client-ready quotation workbook &mdash; eliminating hours of manual catalog lookups and pricing calculations.</p>
+        <p>Engineers upload a BOQ and any supporting specification documents; the system parses each line item and runs it through an <strong>AI catalog-matching engine</strong> that maps scope descriptions to stocked part numbers, brands, and unit prices. Every matched item carries a confidence score and can be reviewed or overridden by the engineer before the quotation is finalised.</p>
+        <p>The <strong>pricing engine</strong> automatically applies brand-specific multipliers, USD-to-SAR exchange rates, configurable gross margins, and Saudi VAT at the standard 15% rate &mdash; producing cost, sell, and VAT-inclusive figures on a single screen.</p>
+        <p>The interface is fully bilingual: <strong>Arabic RTL and English LTR</strong> are toggled in one click, making the tool immediately usable by both local engineering teams and expatriate staff. Output is a structured <code>.xlsx</code> workbook with three sheets &mdash; Cover Page, Material BOQ, and Internal Analysis &mdash; ready for client submission or internal review.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">Section 02</span>
+        <h2>Workflow &mdash; 7-Step Processing Pipeline</h2>
+      </div>
+      <div class="workflow-container">
+        <div class="workflow-step">
+          <div class="step-num">1</div>
+          <div class="step-title">BOQ &amp; Spec Upload</div>
+          <div class="step-subtitle">Engineer uploads Excel BOQ and optional PDF/Word spec files via drag-and-drop</div>
+        </div>
+        <div class="workflow-arrow">&#8594;</div>
+        <div class="workflow-step">
+          <div class="step-num">2</div>
+          <div class="step-title">Document Parsing</div>
+          <div class="step-subtitle">System extracts line items, descriptions, quantities, and units from uploaded files</div>
+        </div>
+        <div class="workflow-arrow">&#8594;</div>
+        <div class="workflow-step">
+          <div class="step-num">3</div>
+          <div class="step-title">AI Catalog Matching</div>
+          <div class="step-subtitle">Claude Sonnet (or offline keyword scorer) maps each BOQ row to stocked catalog items with confidence scores</div>
+        </div>
+        <div class="workflow-arrow">&#8594;</div>
+        <div class="workflow-step">
+          <div class="step-num">4</div>
+          <div class="step-title">Pricing Engine</div>
+          <div class="step-subtitle">Applies multiplier, USD/SAR exchange rate, gross margin, and 15% VAT per line item</div>
+        </div>
+        <div class="workflow-arrow">&#8594;</div>
+        <div class="workflow-step">
+          <div class="step-num">5</div>
+          <div class="step-title">Scope Validation</div>
+          <div class="step-subtitle">Flags missing items, Saudi compliance considerations, and scope gaps for engineer attention</div>
+        </div>
+        <div class="workflow-arrow">&#8594;</div>
+        <div class="workflow-step">
+          <div class="step-num">6</div>
+          <div class="step-title">Engineer Review &amp; Override</div>
+          <div class="step-subtitle">Engineer reviews each mapped item, accepts AI suggestions, or manually overrides part number, brand, and price</div>
+        </div>
+        <div class="workflow-arrow">&#8594;</div>
+        <div class="workflow-step">
+          <div class="step-num">7</div>
+          <div class="step-title">Excel Quotation Export</div>
+          <div class="step-subtitle">Generates a fully formatted .xlsx workbook (Cover Page, Material BOQ, Internal Analysis) in SAR with VAT rows</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">Section 03</span>
+        <h2>Screenshot Index &mdash; 13 Evidence Files</h2>
+      </div>
+      <table class="screenshot-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>File Name</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td>01-login-quotation-platform.png</td>
+            <td>Login page with Qutoor ELV branding, bilingual welcome text, and platform tagline</td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td>02-dashboard-overview.png</td>
+            <td>Project overview dashboard showing KPI cards, SAR pipeline value, and recent quotation activity</td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td>03-product-catalog-management.png</td>
+            <td>Product catalog management table with part numbers, brands, categories, and unit list prices</td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td>04-catalog-import-pricing-rules.png</td>
+            <td>Vendor pricing rules configuration: multiplier, USD/SAR exchange rate, gross margin percentage, and VAT flag per brand</td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td>05-new-quotation-upload.png</td>
+            <td>New quotation creation form with project details and file upload zone for BOQ Excel and specification documents</td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td>06-processing-pipeline.png</td>
+            <td>Document processing pipeline screen showing live status of each processing stage with progress indicators</td>
+          </tr>
+          <tr>
+            <td>07</td>
+            <td>07-boq-review-ai-mapping.png</td>
+            <td>BOQ review table displaying AI-matched part numbers, catalog descriptions, confidence scores, and match status per line item</td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td>08-engineer-override-item-review.png</td>
+            <td>Item detail side drawer allowing engineer to accept AI match, search alternate parts, or enter a manual override</td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td>09-quotation-validation-flags.png</td>
+            <td>Scope validation findings panel showing compliance flags, missing items, and Saudi-context warnings requiring engineer sign-off</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>10-pricing-analysis-sar-vat.png</td>
+            <td>Pricing analysis summary with line-item cost and sell prices in SAR, VAT 15% amounts, gross margin percentages, and project totals</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>11-excel-export-ready.png</td>
+            <td>Pre-export checklist screen confirming all validation gates are cleared before workbook generation</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>12-generated-excel-workbook.png</td>
+            <td>Excel workbook generation confirmation screen showing output filename, sheet count, and download trigger</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>13-arabic-rtl-interface.png</td>
+            <td>Full Arabic RTL interface view demonstrating right-to-left layout, Arabic typography, and localised labels throughout the application</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">Section 04</span>
+        <h2>Technology Stack</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Frontend</h4>
+          <ul>
+            <li>React 19 &mdash; component-driven UI</li>
+            <li>Vite &mdash; fast dev server and build tool</li>
+            <li>Tailwind CSS &mdash; utility-first styling</li>
+            <li>react-i18next &mdash; Arabic / English i18n</li>
+            <li>ExcelJS &mdash; client-side .xlsx generation</li>
+          </ul>
+        </div>
+        <div class="tech-card">
+          <h4>Catalog &amp; Storage</h4>
+          <ul>
+            <li>Dexie.js &mdash; IndexedDB ORM wrapper</li>
+            <li>IndexedDB &mdash; browser-side persistence</li>
+            <li>Products, Vendors, Pricing Rules tables</li>
+            <li>Import / Export via .xlsx</li>
+            <li>PostgreSQL (planned production target)</li>
+          </ul>
+        </div>
+        <div class="tech-card">
+          <h4>AI Layer</h4>
+          <ul>
+            <li>Claude Sonnet API &mdash; LLM-powered BOQ mapping</li>
+            <li>OpenRouter &mdash; API proxy and model routing</li>
+            <li>Offline fallback &mdash; keyword scoring engine</li>
+            <li>Configurable via Settings page toggle</li>
+            <li>Confidence scoring per matched item</li>
+          </ul>
+        </div>
+        <div class="tech-card">
+          <h4>Planned Production Stack</h4>
+          <ul>
+            <li>FastAPI (Python) &mdash; REST backend</li>
+            <li>Supabase &mdash; PostgreSQL, Auth, Storage</li>
+            <li>Claude Sonnet API &mdash; server-side LLM calls</li>
+            <li>openpyxl &mdash; server-side Excel generation</li>
+            <li>Docker + cloud deployment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">Section 05</span>
+        <h2>Excel Output &mdash; Workbook Structure</h2>
+      </div>
+      <div class="excel-sheets">
+        <div class="excel-sheet-card">
+          <div class="sheet-num">Sheet 1</div>
+          <h4>Cover Page</h4>
+          <p>Project details, client name, revision number, quotation reference, and financial summary totals in SAR with VAT breakdown.</p>
+        </div>
+        <div class="excel-sheet-card">
+          <div class="sheet-num">Sheet 2</div>
+          <h4>Material BOQ</h4>
+          <p>Formatted line items with part numbers, descriptions, quantities, unit prices (SAR), line totals, VAT 15% column, and grand total rows.</p>
+        </div>
+        <div class="excel-sheet-card">
+          <div class="sheet-num">Sheet 3</div>
+          <h4>Internal Analysis</h4>
+          <p>Cost vs. sell price comparison, AI confidence scores per line, gross margin per item, validation notes, and engineer override flags &mdash; not shared with client.</p>
+        </div>
+      </div>
+      <div class="vat-note">
+        <span style="font-size:16px;flex-shrink:0;margin-top:1px;">&#9432;</span>
+        <div><strong>VAT Treatment:</strong> All three sheets display totals as: <em>Total Excl. VAT / VAT 15% / Total Incl. VAT</em>. Output filename format: <code>Quotation_{ref}_{client}_{rev}_SAR.xlsx</code></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">Section 06</span>
+        <h2>Saudi Commercial Context</h2>
+      </div>
+      <ul class="context-list">
+        <li>
+          <strong>Primary Currency</strong>
+          SAR as default currency throughout the platform, with configurable USD/SAR exchange rate applied per pricing rule.
+        </li>
+        <li>
+          <strong>Saudi VAT 15%</strong>
+          VAT automatically calculated and displayed on all pricing screens and Excel output, matching the Saudi standard rate.
+        </li>
+        <li>
+          <strong>Arabic RTL Interface</strong>
+          Full right-to-left layout toggle for Arabic-speaking engineering teams; language preference persisted in localStorage.
+        </li>
+        <li>
+          <strong>ELV Discipline Coverage</strong>
+          Catalog structured around Saudi ELV disciplines: CCTV, Fire Alarm, Access Control, Structured Cabling, PA/BGM, BMS, and IP Telephony.
+        </li>
+        <li>
+          <strong>Saudi Project History</strong>
+          Dashboard seeded with 7 reference Saudi projects in SAR to demonstrate pipeline tracking and KPI displays in local context.
+        </li>
+        <li>
+          <strong>Compliance Validation</strong>
+          Scope validation engine includes Saudi-context flags &mdash; NFPA 72 fire alarm requirements, SASO compliance notes, and local authority approval reminders.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-number">Section 07</span>
+        <h2>Bid Statement</h2>
+      </div>
+      <div class="bid-statement">
+        <p>This prototype demonstrates the complete Phase 1 workflow as a functioning interactive web application. The production build would replace the browser-based storage and processing with a FastAPI backend, Supabase PostgreSQL database, Claude Sonnet API for LLM-powered mapping, and openpyxl for server-side Excel generation &mdash; matching the architecture the client described.</p>
+        <div class="attribution">&mdash; Submitted as portfolio evidence. All 13 screenshots document live application state, not mockups. Source code and live demo available upon request.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span class="badge">React 19</span>
+      <span class="badge">Claude Sonnet</span>
+      <span class="badge">SAR &middot; VAT 15%</span>
+      <br style="margin-bottom:6px;">
+      AI-Powered ELV Quotation Engine &mdash; Portfolio Evidence Document
+    </div>
+    <div class="footer-right">
+      Generated 2026 &nbsp;|&nbsp; Fully client-side prototype &nbsp;|&nbsp; Production-ready architecture documented in Section 04
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

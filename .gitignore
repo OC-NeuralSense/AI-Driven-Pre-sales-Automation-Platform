@@ -1,0 +1,7 @@
+# Excel temp files (created when file is open)
+~$*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
